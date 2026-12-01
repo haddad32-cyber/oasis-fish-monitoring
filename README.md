@@ -17,3 +17,7 @@ For a larger pilot, keep acquisition on a Raspberry Pi and benchmark a trained m
 ## Tests
 
 Run `pip install pytest` and then `python -m pytest`. GitHub Actions runs the same tests on every pull request.
+
+## License
+
+MIT, see [LICENSE](LICENSE).
