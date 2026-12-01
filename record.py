@@ -18,7 +18,8 @@ from pathlib import Path
 
 from monitor import measure, sha256_of
 
-FIELDS = ["sha256", "group", "label", "utc_start", "file", "moving_fraction", "upper_half_activity"]
+FIELDS = ["sha256", "group", "label", "utc_start", "file", "moving_fraction", "upper_half_activity",
+          "frame_rate", "duration_s"]
 
 
 def record_pi(path, args):

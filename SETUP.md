@@ -100,7 +100,7 @@ Useful options for `record.py`: `--every 300` records every 5 minutes, `--second
 2. Copy `features.csv` to your computer and open it in a spreadsheet. Find each clip you watched by its `utc_start` time (UTC, not local time) and type a label in the `label` column, such as `feeding_observed` or `routine_swimming`. Leave clips you did not watch empty.
 3. Save it as CSV and run `.venv/bin/python evaluate.py features.csv`. You need each label on at least two different days.
 
-The evaluator tests each day against the others and prints what it predicted for each labeled clip. See the README for how to report results.
+The evaluator tests each day against the others and prints how many clips of each label it got right and how many false alerts it would raise per hour of watching. Add `--predictions predictions.csv` to also save what it predicted for each labeled clip. See the README for how to report results.
 
 ## 8. Copy recordings off the device
 

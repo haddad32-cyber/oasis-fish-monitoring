@@ -95,9 +95,12 @@ class RecordTests(unittest.TestCase):
             writer = csv.DictWriter(stream, fieldnames=record.FIELDS)
             writer.writeheader()
             writer.writerows(rows)
-        result = subprocess.run([sys.executable, str(ROOT / "evaluate.py"), str(csv_path)],
+        predictions = self.out / "predictions.csv"
+        result = subprocess.run([sys.executable, str(ROOT / "evaluate.py"), str(csv_path),
+                                 "--predictions", str(predictions)],
                                 capture_output=True, text=True, check=True)
-        lines = list(csv.reader(result.stdout.splitlines()))[1:]
+        self.assertIn("False alerts per monitored hour", result.stdout)
+        lines = list(csv.reader(predictions.read_text().splitlines()))[1:]
         self.assertEqual(len(lines), 4)
         self.assertTrue(all(observed == predicted for _, _, observed, predicted in lines))
 
