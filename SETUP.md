@@ -54,7 +54,7 @@ Open Terminal and run these lines one by one:
 ```sh
 sudo apt update
 sudo apt install -y git python3-venv
-git clone https://github.com/haddad32-cyber/oasis-fish-monitoring.git
+git clone https://github.com/oasisagritech/oasis-fish-monitoring.git
 cd oasis-fish-monitoring
 python3 -m venv .venv
 .venv/bin/pip install -r requirements.txt
